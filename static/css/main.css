@@ -1,0 +1,164 @@
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.navbar {
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-brand {
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+.nav-link {
+  color: var(--muted);
+  padding: 0.25rem 0;
+}
+
+.nav-link:hover {
+  color: var(--accent);
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: none;
+}
+.btn-primary {
+  background-color: var(--accent);
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #1E293B;
+}
+
+.btn-outline-secondary {
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+/* Auth pages */
+.auth-bg {
+  background-color: #F8FAFC;
+}
+
+.auth-card {
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.form-control {
+  border-radius: 8px;
+  border-color: #E2E8F0;
+}
+
+.form-control:focus {
+  box-shadow: none;
+  border-color: #94A3B8;
+}
+
+.btn-dark {
+  background-color: #1E293B;
+  border: none;
+}
+
+.btn-dark:hover {
+  background-color: #0F172A;
+}
+
+
+
+/* Dashboard background */
+.dashboard-bg {
+  background-color: #F8FAFC;
+}
+
+/* Card */
+.dashboard-card {
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+/* ✅ FIXED TABLE PADDING */
+.table th,
+.table td {
+  padding: 0.9rem 1rem;        /* vertical + horizontal spacing */
+  vertical-align: middle;
+}
+
+/* Header style */
+.table thead th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748B;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+/* Row separation */
+.table tbody tr {
+  border-bottom: 1px solid #F1F5F9;
+}
+
+/* Remove last border */
+.table tbody tr:last-child {
+  border-bottom: none;
+}
+
+/* Empty state */
+.empty-state {
+  border: 1px dashed #CBD5E1;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* Upload page */
+.upload-card {
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+/* File input */
+input[type="file"] {
+  color: #64748B;
+}
+
+/* Alerts (subtle) */
+.alert {
+  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+}
+
+/* Token page */
+.token-card {
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+/* Token textarea */
+.token-box {
+  font-family: monospace;
+  font-size: 0.85rem;
+  background-color: #F8FAFC;
+  border: 1px dashed #CBD5E1;
+  resize: none;
+}
+
+.token-box:focus {
+  box-shadow: none;
+  border-color: #94A3B8;
+}
+.home-card {
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  box-shadow: none;
+}

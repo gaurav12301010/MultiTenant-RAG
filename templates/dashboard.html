@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Dashboard</title>
+    {% include "partials/head.html" %}
+</head>
+
+<body class="dashboard-bg">
+
+    {% include "partials/nav.html" %}
+
+    <div class="container mt-4">
+
+        <!-- Header -->
+        <div class="mb-4">
+            <h5 class="mb-1">Welcome, {{ user.name }}</h5>
+            <small class="text-muted">Manage your document collections</small>
+        </div>
+
+        <!-- Section header -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="mb-0">Documents</h6>
+            <a href="/documents/add-document" class="btn btn-sm btn-dark">
+                Add document
+            </a>
+        </div>
+
+        {% if documents %}
+        <div class="card dashboard-card">
+            <div class="table-responsive">
+                <!-- ❌ removed table-sm -->
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Collection</th>
+                            <th>Queries</th>
+                            <th>Created</th>
+                            <th class="text-end">Actions</th> <!-- 👈 NEW -->
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for doc in documents %}
+                        <tr>
+                            <td>{{ doc.collection_name }}</td>
+                            <td class="text-muted">{{ doc.clicks }}</td>
+                            <td class="text-muted">
+                                {{ doc.created_at.strftime("%d %b %Y") }}
+                            </td>
+
+                            <td class="text-end">
+                                <form method="post" action="/documents/delete/{{ doc.collection_name }}"
+                                    onsubmit="return confirm('Delete this collection permanently?')"
+                                    style="display:inline;">
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-state text-muted">
+            No documents uploaded yet.
+        </div>
+        {% endif %}
+
+    </div>
+
+    {% include "partials/script.html" %}
+</body>
+
+</html>

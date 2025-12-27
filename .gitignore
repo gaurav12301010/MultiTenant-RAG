@@ -1,0 +1,54 @@
+# Environment
+.env
+env/
+venv/
+.venv/
+mtrenv/
+
+# Editor
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Database
+data.db
+*.sqlite3
+
+# Vector DB / RAG
+vector_db/
+chroma/
+chroma_db/
+faiss_index/
+embeddings/
+models/
+index/
+
+# Logs & runtime
+*.log
+logs/
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Testing
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Secrets
+*.pem
+*.key
+*.crt
+secrets/

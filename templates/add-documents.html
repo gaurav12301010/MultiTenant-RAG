@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Add Document</title>
+    {% include "partials/head.html" %}
+</head>
+
+<body class="dashboard-bg">
+
+{% include "partials/nav.html" %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card upload-card">
+                <div class="card-body">
+
+                    <h5 class="text-center mb-4">Upload document</h5>
+
+                    {% if error %}
+                        <div class="alert alert-danger py-2 small">
+                            {{ error }}
+                        </div>
+                    {% endif %}
+
+                    {% if success %}
+                        <div class="alert alert-success py-2 small">
+                            {{ success }}
+                        </div>
+                    {% endif %}
+
+                    <form action="/documents/upload"
+                          method="post"
+                          enctype="multipart/form-data">
+
+                        <div class="mb-3">
+                            <label class="form-label small">Collection name</label>
+                            <input
+                                type="text"
+                                name="collection_name"
+                                class="form-control"
+                                placeholder="e.g. product-faq"
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small">Document file</label>
+                            <input
+                                type="file"
+                                name="file"
+                                class="form-control"
+                                required
+                            >
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a href="/dashboard" class="link-secondary small">
+                                ← Back
+                            </a>
+                            <button type="submit" class="btn btn-dark">
+                                Upload
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% include "partials/script.html" %}
+</body>
+</html>

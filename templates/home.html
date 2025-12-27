@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Home</title>
+    {% include "partials/head.html" %}
+</head>
+
+<body class="dashboard-bg">
+
+    {% include "partials/nav.html" %}
+
+    <div class="container mt-5">
+
+        <!-- Hero -->
+        <div class="text-center mb-5">
+            <h4 class="mb-2">MyRAG</h4>
+            <p class="text-muted">
+                A multi-tenant Retrieval-Augmented Generation system for secure, private, and grounded AI responses
+            </p>
+
+            {% if user %}
+            <div class="d-flex justify-content-center gap-3 mt-3">
+                <a href="/dashboard" class="btn btn-dark btn-sm">Dashboard</a>
+                <a href="/logout" class="btn btn-outline-secondary btn-sm">Logout</a>
+            </div>
+            {% else %}
+            <div class="d-flex justify-content-center gap-3 mt-3">
+                <a href="/login" class="btn btn-dark btn-sm">Login</a>
+                <a href="/register" class="btn btn-outline-secondary btn-sm">Register</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Project Overview -->
+        <div class="card home-card mb-4">
+            <div class="card-body">
+
+                <h6 class="mb-3">Project Overview</h6>
+
+                <p class="text-muted small">
+                    This project implements a multi-tenant Retrieval-Augmented Generation (RAG)
+                    system designed to address a core limitation of large language models:
+                    their inability to reliably answer questions using private, user-specific,
+                    or constantly changing knowledge.
+                </p>
+
+                <p class="text-muted small">
+                    The system enables authenticated users to upload documents, organize them
+                    into collections, and query them using semantic search combined with
+                    controlled language model generation. All responses are strictly grounded
+                    in retrieved document context, and the model is explicitly instructed to
+                    respond with <em>“I don’t know”</em> when relevant information is not found,
+                    preventing hallucinations.
+                </p>
+
+                <p class="text-muted small">
+                    A key architectural focus is multi-tenancy and isolation. Each user operates
+                    within a fully isolated logical boundary, enforced at both the database and
+                    query layers. The system also introduces time-limited RAG access tokens,
+                    allowing scoped, programmatic access to specific document collections
+                    without exposing user credentials.
+                </p>
+
+                <p class="text-muted small">
+                    From a systems perspective, the project integrates asynchronous request
+                    handling, vector-based similarity search, metadata tracking, and LLM
+                    orchestration into a cohesive pipeline. Authentication is implemented using
+                    HTTP-only JWT cookies, aligning with industry best practices for secure,
+                    server-rendered applications.
+                </p>
+
+                <p class="text-muted small mb-0">
+                    This architecture maps directly to real-world use cases such as internal
+                    knowledge assistants, enterprise search, research tools, and customer
+                    support copilots—where correctness, security, and data isolation are
+                    essential. The project prioritizes architectural clarity and production
+                    concerns over UI experimentation, making it a strong reference
+                    implementation for modern RAG systems.
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+    {% include "partials/script.html" %}
+</body>
+
+</html>
